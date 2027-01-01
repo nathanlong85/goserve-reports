@@ -11,9 +11,12 @@ export const COLUMNS = [
 export type Row = Record<(typeof COLUMNS)[number], string> & Record<string, string>;
 
 // Status and outcome wording is a guess until the owner confirms what GoServe uses.
-const UNDELIVERED = ['Picked Up', 'Cancelled'] as const;
+// 'delivered' and 'On Hold' stand for statuses a report does not recognise.
+const OTHER_STATUSES = ['Picked Up', 'Picked Up', 'Picked Up', 'Picked Up',
+  'Cancelled', 'Cancelled', 'Cancelled', 'Cancelled', 'delivered', 'On Hold'] as const;
+const BAD_DATES = ['', '02/30/2025', '13/45/20x5', '1/5/2026', '01/05/26'] as const;
 const FAMILIES = ['Alder', 'Birch', 'Cedar', 'Elm', 'Fir', 'Hazel', 'Larch', 'Maple', 'Oak',
-  'Pine', 'Rowan', 'Spruce', 'Willow', 'Yew'];
+  'Pine', 'Rowan', 'Spruce', 'Willow', 'Yew', 'Piñon', 'Érable'];
 const HEROES = ['Amber', 'Blue', 'Coral', 'Green', 'Indigo', 'Violet'];
 const ITEMS = [
   ['Canned Beans', 'Food'], ['Rice Bag', 'Food'], ['Cereal Box', 'Food'], ['Toothpaste', 'Hygiene'],
@@ -32,24 +35,50 @@ function randomFrom(seed: number) {
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
+const MINUTE = 60_000;
+
+function day(time: number): string {
+  const date = new Date(time);
+  return `${pad(date.getUTCMonth() + 1)}/${pad(date.getUTCDate())}/${date.getUTCFullYear()}`;
+}
+
+function dateTime(time: number): string {
+  const date = new Date(time);
+  const hour = date.getUTCHours();
+  return `${day(time)} ${hour % 12 || 12}:${pad(date.getUTCMinutes())} ${hour < 12 ? 'AM' : 'PM'}`;
+}
 
 export function generateOrders({ seed, orders }: { seed: number; orders: number }): Row[] {
   const random = randomFrom(seed);
   const below = (n: number) => Math.floor(random() * n);
   const chance = (p: number) => random() < p;
   const pick = <T>(list: readonly T[]) => list[below(list.length)]!;
-  const date = () => `${pad(1 + below(12))}/${pad(1 + below(28))}/${2025 + below(2)}`;
-  const dateTime = (day: string) => `${day} ${1 + below(12)}:${pad(below(60))} ${pick(['AM', 'PM'])}`;
-  const size = () => String(chance(0.03) ? 10 + below(90) : below(5));
+  const size = () => {
+    if (chance(0.02)) return '';
+    if (chance(0.06)) return pick(['9', '10', '11', '25', '99']);
+    return String(chance(0.05) ? 5 + below(4) : below(5));
+  };
+  // About half as many families as orders, so most are served more than once.
+  const familyCount = Math.max(20, Math.ceil(orders / 2));
+  const familyName = () => {
+    const index = below(familyCount);
+    const round = Math.floor(index / FAMILIES.length);
+    return `Testperson ${FAMILIES[index % FAMILIES.length]!}${round ? ` ${round}` : ''}`;
+  };
 
   const rows: Row[] = [];
   for (let index = 0; index < orders; index++) {
-    const status = chance(0.8) ? 'Delivered' : pick(UNDELIVERED);
+    const status: string = chance(0.75) ? 'Delivered' : pick(OTHER_STATUSES);
     const delivered = status === 'Delivered';
     // Undelivered orders carry a default "No" that reports must ignore.
     const outcome = () => (!delivered ? 'No' : chance(0.2) ? '' : pick(['Yes', 'No']));
-    const family = `Testperson ${pick(FAMILIES)}`;
-    const day = date();
+    const family = familyName();
+    // Each step happens after the one before, sometimes days later.
+    const placed = Date.UTC(2025, 0, 1) + below(720 * 24 * 60) * MINUTE;
+    const ready = placed + (1 + below(2 * 24 * 60)) * MINUTE;
+    const pickedUp = ready + (1 + below(2 * 24 * 60)) * MINUTE;
+    const deliveredAt = pickedUp + (1 + below(2 * 24 * 60)) * MINUTE;
+    const placedText = chance(0.5) ? dateTime(placed) : day(placed);
     const hero = pick(HEROES);
 
     const lines = Array.from({ length: 1 + below(4) }, () => {
@@ -65,7 +94,7 @@ export function generateOrders({ seed, orders }: { seed: number; orders: number 
       'HUB Name': 'Test Hub',
       'POD Name': pick(['North Test Pod', 'South Test Pod']),
       'Status': status,
-      'Date Placed': chance(0.02) ? '13/45/20x5' : chance(0.5) ? dateTime(day) : day,
+      'Date Placed': chance(0.1) ? pick(BAD_DATES) : placedText,
       'HERO Name': `Testhero ${hero}`,
       'HERO Email': `${hero.toLowerCase()}@example.com`,
       'HERO Phone': `555-01${pad(HEROES.indexOf(hero))}`,
@@ -74,10 +103,10 @@ export function generateOrders({ seed, orders }: { seed: number; orders: number 
       'Adults in Household': size(),
       'Children in Household': size(),
       'Notes About Recipient': chance(0.1) ? 'Made-up note, with a "quote"\nand a second line' : '',
-      'Pick Up At': dateTime(day),
-      'Ready for Pickup At': dateTime(day),
-      'Picked Up At': status === 'Cancelled' ? '' : dateTime(day),
-      'Delivered At': delivered ? dateTime(day) : '',
+      'Pick Up At': dateTime(ready),
+      'Ready for Pickup At': dateTime(ready),
+      'Picked Up At': status === 'Cancelled' ? '' : dateTime(pickedUp),
+      'Delivered At': !delivered ? '' : chance(0.02) ? '13/45/20x5' : dateTime(deliveredAt),
       'Did Pray': outcome(),
       'Did Invite to Church': outcome(),
       'Decision to Follow Jesus': outcome(),

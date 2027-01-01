@@ -17,6 +17,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: No data files in the repo
+        run: |
+          if git ls-files | grep -iE '\.(csv|tsv|xlsx?|xlsm|ods|numbers)$'; then
+            echo 'Data files must never be committed (CLAUDE.md rule 1).'
+            exit 1
+          fi
       - run: npm ci
       - run: npm run lint
       - run: npm run coverage

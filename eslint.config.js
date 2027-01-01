@@ -14,10 +14,18 @@ export default defineConfig(
   },
   {
     // The domain layer is pure logic (CLAUDE.md).
-    files: ['src/domain/**/*.ts'],
+    files: ['src/domain/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: ['react', 'react-dom*', '**/adapters/*', '**/ui/*'] }],
-      'no-restricted-globals': ['error', 'window', 'document', 'navigator', 'localStorage', 'indexedDB'],
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['react', 'react-dom*', 'node:*', '**/adapters', '**/adapters/*', '**/ui', '**/ui/*'] },
+      ],
+      'no-restricted-globals': [
+        'error',
+        'window', 'document', 'navigator', 'location', 'self', 'globalThis', 'alert',
+        'localStorage', 'sessionStorage', 'indexedDB', 'fetch', 'XMLHttpRequest', 'WebSocket', 'Worker',
+      ],
+      'no-restricted-syntax': ['error', 'ImportExpression'],
     },
   },
 );
