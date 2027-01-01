@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test.ts';
 
 test('has what the browser needs to install it', async ({ page, request }) => {
   await page.goto('./');
@@ -26,6 +26,9 @@ test('has what the browser needs to install it', async ({ page, request }) => {
   for (const icon of manifest.icons) {
     const response = await request.get(new URL(icon.src, manifestUrl).href);
     expect(response.headers()['content-type']).toBe('image/png');
+    // A PNG header holds its width and height at bytes 16 and 20.
+    const png = await response.body();
+    expect(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`).toBe(icon.sizes);
   }
 });
 
@@ -44,4 +47,20 @@ test('opens and saves a file with no internet connection', async ({ page, contex
   await page.getByRole('button', { name: 'Choose folder' }).click();
   await page.getByRole('button', { name: 'Save a test file' }).click();
   await expect(page.getByRole('status')).toContainText('matches');
+});
+
+test('does not claim to work offline when the stored files are gone', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByText('Ready to work offline: yes')).toBeVisible();
+  await page.evaluate(async () => {
+    for (const name of await caches.keys()) await caches.delete(name);
+  });
+  await page.reload();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect(page.getByText('Ready to work offline: no')).toBeVisible();
+});
+
+test('shows which release it was built from', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByText('Version: v0.0.0-test')).toBeVisible();
 });

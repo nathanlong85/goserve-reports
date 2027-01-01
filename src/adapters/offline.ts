@@ -4,8 +4,12 @@ import { useEffect, useState } from 'react';
 export function useOfflineReady(): boolean {
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    // An active worker has already stored every file of the app.
-    void navigator.serviceWorker?.ready.then(() => setReady(true));
+    // The worker stores every file before it becomes active, but the browser can later clear
+    // them, so also check that the page itself is still stored.
+    void navigator.serviceWorker?.ready.then(async () => {
+      const page = await caches.match(`${import.meta.env.BASE_URL}index.html`, { ignoreSearch: true });
+      setReady(!!page);
+    });
   }, []);
   return ready;
 }
