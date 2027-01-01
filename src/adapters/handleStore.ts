@@ -35,3 +35,7 @@ export async function loadHandle(): Promise<FileSystemDirectoryHandle | null> {
   const handle = await withStore<unknown>('readonly', (store) => store.get(KEY));
   return (handle as FileSystemDirectoryHandle | undefined) ?? null;
 }
+
+export async function forgetHandle(): Promise<void> {
+  await withStore('readwrite', (store) => store.delete(KEY));
+}

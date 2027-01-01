@@ -14,15 +14,19 @@ test('page loads with no accessibility problems', async ({ page }) => {
 async function fakePicker(page: Page) {
   await page.addInitScript(() => {
     Object.assign(window, {
-      showDirectoryPicker: async () => {
+      showDirectoryPicker: async (options?: { mode?: string }) => {
+        // Saving needs write access, so asking for less is a bug.
+        if (options?.mode !== 'readwrite') throw new DOMException('read only', 'SecurityError');
         if (localStorage.getItem('cancel')) throw new DOMException('cancelled', 'AbortError');
         const root = await navigator.storage.getDirectory();
         return root.getDirectoryHandle('Reports', { create: true });
       },
     });
     Object.assign(FileSystemHandle.prototype, {
-      queryPermission: () => Promise.resolve(localStorage.getItem('lapsed') ? 'prompt' : 'granted'),
-      requestPermission: () => {
+      queryPermission: (options?: { mode?: string }) =>
+        Promise.resolve(options?.mode !== 'readwrite' || localStorage.getItem('lapsed') ? 'prompt' : 'granted'),
+      requestPermission: (options?: { mode?: string }) => {
+        if (options?.mode !== 'readwrite') return Promise.resolve('denied');
         if (localStorage.getItem('refuse')) return Promise.resolve('denied');
         localStorage.removeItem('lapsed');
         return Promise.resolve('granted');
@@ -114,6 +118,7 @@ test.describe('folder', () => {
     await chooseAndSave(page);
     await flag(page, 'cancel');
     await button(page, 'Choose a different folder').click();
+    await expect(status(page)).toContainText('No folder was chosen.');
     await expect(page.getByText('Folder: Reports')).toBeVisible();
     await expect(button(page, 'Save a test file')).toBeEnabled();
   });
@@ -127,6 +132,53 @@ test.describe('folder', () => {
     await expect(button(page, 'Save a test file')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(status(page)).toContainText('matches');
+  });
+
+  test('never overwrites a file that is already there', async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2027, 0, 2, 9, 0, 0));
+    await page.evaluate(async () => {
+      const root = await navigator.storage.getDirectory();
+      const folder = await root.getDirectoryHandle('Reports', { create: true });
+      const file = await folder.getFileHandle('goserve-trial-2027-01-02-090000.txt', { create: true });
+      const writer = await file.createWritable();
+      await writer.write('mine');
+      await writer.close();
+    });
+    await chooseAndSave(page);
+    await expect(status(page)).toContainText('goserve-trial-2027-01-02-090000 (2).txt');
+    await button(page, 'Save a test file').click();
+    await expect(status(page)).toContainText('(3).txt');
+    const files = await savedFiles(page);
+    expect(files).toHaveLength(3);
+    expect(files).toContain('mine');
+  });
+
+  test('leaves no half-written file behind', async ({ page }) => {
+    await button(page, 'Choose folder').click();
+    await page.evaluate(() => {
+      FileSystemWritableFileStream.prototype.write = () => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+    });
+    await button(page, 'Save a test file').click();
+    await expect(status(page)).toContainText('The file could not be saved.');
+    expect(await savedFiles(page)).toEqual([]);
+  });
+
+  test('shows that it is not installed', async ({ page }) => {
+    await expect(page.getByText('Installed: no')).toBeVisible();
+  });
+
+  test('forgets the old folder when a new one cannot be stored', async ({ page }) => {
+    await chooseAndSave(page);
+    await page.evaluate(() => {
+      IDBObjectStore.prototype.put = () => {
+        throw new DOMException('full', 'QuotaExceededError');
+      };
+    });
+    await button(page, 'Choose a different folder').click();
+    await expect(status(page)).toContainText('cannot remember it for next time');
+    await page.reload();
+    await expect(button(page, 'Choose folder')).toBeVisible();
+    await expect(page.getByText('Folder: Reports')).toHaveCount(0);
   });
 
   test('sends nothing over the network', async ({ page }) => {

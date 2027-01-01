@@ -43,11 +43,47 @@ describe('TrialPage', () => {
     expect(button('Choose a different folder')).toBeInTheDocument();
   });
 
-  it('keeps the earlier folder when the picker is cancelled', async () => {
+  it('says no folder was chosen and keeps the earlier one', async () => {
     const { user } = show({ picks: ['Reports', null] });
     await user.click(button('Choose folder'));
     await user.click(await findButton('Choose a different folder'));
+    expect(status()).toHaveTextContent(
+      'No folder was chosen. If Chrome asked to let the app change files, choose the folder again and allow it.',
+    );
     expect(screen.getByText('Folder: Reports')).toBeInTheDocument();
+  });
+
+  it('announces the folder it connected to', async () => {
+    const { user } = show();
+    await user.click(button('Choose folder'));
+    expect(status()).toHaveTextContent('Connected to Reports.');
+  });
+
+  it('announces reconnecting and moves to the save button', async () => {
+    const { user } = show({ saved: 'Old folder', permission: 'prompt' });
+    await user.click(await findButton('Reconnect folder'));
+    expect(status()).toHaveTextContent('Connected to Old folder.');
+    expect(button('Save a test file')).toHaveFocus();
+  });
+
+  it('offers Reconnect again when permission lapses while saving', async () => {
+    const { user } = show({ saved: 'Old folder', lapsesOnWrite: true });
+    await user.click(await findButton('Save a test file'));
+    expect(await findButton('Reconnect folder')).toBeInTheDocument();
+    expect(status()).toHaveTextContent('Press Reconnect folder');
+  });
+
+  it('says when the remembered folder cannot be checked', async () => {
+    show({ rememberedError: 'UnknownError' });
+    expect(await screen.findByText(/The folder could not be opened/)).toBeInTheDocument();
+  });
+
+  it('does not let a slow start replace a folder just chosen', async () => {
+    const { user, release } = show({ saved: 'Old folder', slowStart: true, picks: ['New folder'] });
+    await user.click(button('Choose folder'));
+    release();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(screen.getByText('Folder: New folder')).toBeInTheDocument();
   });
 
   it('offers to save straight away when a remembered folder still has permission', async () => {
@@ -80,7 +116,7 @@ describe('TrialPage', () => {
     const { user } = show({ saved: 'Old folder', writeError });
     await user.click(await findButton('Save a test file'));
     expect(status()).toHaveTextContent(message);
-    expect(button('Choose a different folder')).toBeEnabled();
+    expect(button('Choose a different folder')).toHaveAttribute('aria-disabled', 'false');
   });
 
   it('treats a file that reads back differently as not saved', async () => {
@@ -109,14 +145,20 @@ describe('TrialPage', () => {
     noButton('Choose folder');
   });
 
-  it('disables the buttons while a save is in progress', async () => {
-    const { user, release } = show({ saved: 'Old folder', slow: true });
-    await user.click(await findButton('Save a test file'));
-    expect(button('Save a test file')).toBeDisabled();
-    expect(button('Choose a different folder')).toBeDisabled();
+  it('marks the buttons unavailable while saving, ignores clicks and keeps focus', async () => {
+    const { user, release, files } = show({ saved: 'Old folder', slow: true });
+    const save = await findButton('Save a test file');
+    await user.click(save);
+    expect(status()).toHaveTextContent('Saving the file. Please wait.');
+    expect(save).toHaveAttribute('aria-disabled', 'true');
+    expect(button('Choose a different folder')).toHaveAttribute('aria-disabled', 'true');
+    await user.click(save);
+    await user.click(button('Choose a different folder'));
     release();
     expect(await screen.findByText(/The app read it back/)).toBeInTheDocument();
-    expect(button('Save a test file')).toBeEnabled();
+    expect(files.size).toBe(1);
+    expect(screen.getByText('Folder: Old folder')).toBeInTheDocument();
+    expect(save).toHaveAttribute('aria-disabled', 'false');
   });
 
   it('offers installing when the browser does', async () => {

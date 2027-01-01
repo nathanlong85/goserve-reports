@@ -24,7 +24,10 @@ it("saves a file named with today's date to the chosen folder", async () => {
   const handle = {
     name: 'Reports',
     queryPermission: () => Promise.resolve('granted'),
-    getFileHandle: (name: string) => {
+    getFileHandle: (name: string, options?: { create?: boolean }) => {
+      if (!options?.create && !names.includes(name)) {
+        return Promise.reject(Object.assign(new Error(), { name: 'NotFoundError' }));
+      }
       names.push(name);
       return Promise.resolve(file);
     },

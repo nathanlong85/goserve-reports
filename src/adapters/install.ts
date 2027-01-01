@@ -1,5 +1,5 @@
-// Browser-only (install prompt). The installed flag is covered by e2e/trial.spec.ts;
-// the real install prompt is checked by hand on the Chromebook.
+// Browser-only (install prompt). "Installed: no" is covered by e2e/trial.spec.ts;
+// installing itself is checked by hand on the Chromebook.
 import { useEffect, useState } from 'react';
 
 type InstallPrompt = Event & { prompt(): Promise<void> };

@@ -4,7 +4,8 @@ export interface SavedFolder {
   name: string;
   permission(): Promise<Permission>;
   askPermission(): Promise<Permission>;
-  writeText(fileName: string, text: string): Promise<void>;
+  /** Never replaces an existing file. Resolves to the name actually used. */
+  writeText(fileName: string, text: string): Promise<string>;
   readText(fileName: string): Promise<string>;
 }
 

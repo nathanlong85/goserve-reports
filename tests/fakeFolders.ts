@@ -13,6 +13,12 @@ export interface Behaviour {
   picks?: (string | null)[];
   pickError?: string;
   writeError?: string;
+  /** Permission is withdrawn just as the file is written. */
+  lapsesOnWrite?: boolean;
+  /** The check for a remembered folder fails. */
+  rememberedError?: string;
+  /** The check for a remembered folder waits until release() is called. */
+  slowStart?: boolean;
   readsBack?: string;
   canRemember?: boolean;
   /** Keeps the write pending until release() is called. */
@@ -36,7 +42,12 @@ export function fakeFolders(behaviour: Behaviour = {}) {
     async writeText(fileName, text) {
       if (behaviour.slow) await gate;
       if (behaviour.writeError) throw domError(behaviour.writeError);
+      if (behaviour.lapsesOnWrite) {
+        permission = 'prompt';
+        throw domError('NotAllowedError');
+      }
       files.set(fileName, text);
+      return fileName;
     },
     readText: (fileName) => Promise.resolve(behaviour.readsBack ?? files.get(fileName) ?? ''),
   });
@@ -50,7 +61,11 @@ export function fakeFolders(behaviour: Behaviour = {}) {
       permission = 'granted';
       return Promise.resolve({ folder: folder(name), remembered: behaviour.canRemember ?? true });
     },
-    remembered: () => Promise.resolve(behaviour.saved ? folder(behaviour.saved) : null),
+    async remembered() {
+      if (behaviour.slowStart) await gate;
+      if (behaviour.rememberedError) throw domError(behaviour.rememberedError);
+      return behaviour.saved ? folder(behaviour.saved) : null;
+    },
   };
   return { access, files, release: () => release() };
 }
