@@ -11,6 +11,8 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173 --strictPort',
     url,
+    // Lets a feature test check that the release number reaches the page.
+    env: { APP_VERSION: 'v0.0.0-test' },
     reuseExistingServer: !process.env.CI,
   },
 });

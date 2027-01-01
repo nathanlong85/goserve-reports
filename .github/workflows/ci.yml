@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  # The release deploy runs these same checks first.
+  workflow_call:
   pull_request:
   push:
     branches: [main]
