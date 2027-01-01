@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     // Makes the app installable and stores every file so it opens offline.
     VitePWA({
-      // Trial only: phase 8 replaces this with an Update now button.
+      // Trial only: phase 9 replaces this with an Update now button.
       registerType: 'autoUpdate',
       workbox: { globPatterns: ['**/*.{js,css,html,png,svg}'] },
       manifest: {

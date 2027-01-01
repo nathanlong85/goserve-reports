@@ -85,19 +85,21 @@ Before the first release, the owner compares key totals with a real export on hi
 The file and the figures stay out of the repo.
 
 ## Phases
-Each ends with green tests, a review, a pull request and something you can try.
+Each ends with green tests, a review, a pull request and something you can try. Phase 1
+has no code, so it needs no tests.
 
 | Phase | Work | Done when |
 |---|---|---|
 | 0 | Repo, tooling, CI (including browser setup for feature tests), synthetic data, a release that deploys a trial page which picks and remembers a folder and writes a file | A release tag deploys (the `github-pages` environment may need to allow tags), and **on her Chromebook** it installs, works offline, writes to a Drive folder and reconnects after a restart |
-| 1 | Load CSV, check columns, data check | Workflows 2 to 4 pass |
-| 2 | Counting rules | Every rule in CLAUDE.md has tests |
-| 3 | Board summary, Build your own, filters and fields | Workflows 5, 6 pass and the speed target is met |
-| 4 | Remaining reports | Each has explanation and tests |
-| 5 | Saving and reopening | Workflows 7 to 10 and 16 pass |
-| 6 | Print and PDF | Workflow 11 passes and a real PDF looks right |
-| 7 | Full help guide, welcome, accessibility pass | Workflows 1, 12, 15 pass |
-| 8 | Real-number check, update flow, her trial run | Workflows 13, 14 pass and she creates a report unaided |
+| 1 | Design: brainstorm the look, feel and main path, mock up two or three directions with made-up data, and answer the open questions it depends on | She has seen the mockups and `docs/DESIGN.md` is agreed. No app code |
+| 2 | Load CSV, check columns, data check | Workflows 2 to 4 pass |
+| 3 | Counting rules | Every rule in CLAUDE.md has tests |
+| 4 | Board summary, Build your own, filters and fields | Workflows 5, 6 pass and the speed target is met |
+| 5 | Remaining reports | Each has explanation and tests |
+| 6 | Saving and reopening | Workflows 7 to 10 and 16 pass |
+| 7 | Print and PDF | Workflow 11 passes and a real PDF looks right |
+| 8 | Full help guide, welcome, accessibility pass | Workflows 1, 12, 15 pass |
+| 9 | Real-number check, update flow, her trial run | Workflows 13, 14 pass and she creates a report unaided |
 
 Phase 0 comes first on purpose. If her Chromebook blocks installing or folder access, or Drive
 folders do not work, we change the design before building on it. The fallback is saving by
@@ -108,9 +110,9 @@ Found while building or trying the app. Each says which phase it affects.
 
 | Phase | Note |
 |---|---|
-| 1 | Before writing the parser, get the exact words GoServe uses in `Status` and the three faith outcome columns. The synthetic data guesses them. |
-| 5 | Android refuses the top level of phone storage as a folder, and desktop Chrome refuses some sensitive folders. Before the picker opens, tell her to make a new folder just for her reports. |
-| 5 | Brave switches folder access off by default, so the app treats it as an unsupported browser. |
+| 2 | Before writing the parser, get the exact words GoServe uses in `Status` and the three faith outcome columns. The synthetic data guesses them. |
+| 6 | Android refuses the top level of phone storage as a folder, and desktop Chrome refuses some sensitive folders. Before the picker opens, tell her to make a new folder just for her reports. |
+| 6 | Brave switches folder access off by default, so the app treats it as an unsupported browser. |
 
 ## Open questions
 - Is her Chromebook managed by a school, business or church account?
