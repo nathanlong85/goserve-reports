@@ -63,7 +63,7 @@ export function generateOrders({ seed, orders }: { seed: number; orders: number 
   const familyName = () => {
     const index = below(familyCount);
     const round = Math.floor(index / FAMILIES.length);
-    return `Testperson ${FAMILIES[index % FAMILIES.length]!}${round ? ` ${round}` : ''}`;
+    return `Testperson ${FAMILIES[index % FAMILIES.length]}${round ? ` ${round}` : ''}`;
   };
 
   const rows: Row[] = [];
