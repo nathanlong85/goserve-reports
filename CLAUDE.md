@@ -73,6 +73,8 @@ Read `docs/PLAN.md` for scope, phases and design. If `verify.md` (repo root) or
 ## Git
 
 - One branch and one pull request per phase or smaller. Never commit straight to `main`.
+- Branch names are `type/short-description` in lowercase with hyphens. Types: `feature`, `fix`,
+  `docs`, `test`, `chore`. Example: `feature/csv-loading`. No tool or session prefixes.
 - Commit after each green step, with a message saying what now works.
 - The owner reviews and merges. Releases are published by the owner.
 
