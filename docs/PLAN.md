@@ -103,6 +103,15 @@ Phase 0 comes first on purpose. If her Chromebook blocks installing or folder ac
 folders do not work, we change the design before building on it. The fallback is saving by
 download and reopening with a file chooser.
 
+## Things to remember
+Found while building or trying the app. Each says which phase it affects.
+
+| Phase | Note |
+|---|---|
+| 1 | Before writing the parser, get the exact words GoServe uses in `Status` and the three faith outcome columns. The synthetic data guesses them. |
+| 5 | Android refuses the top level of phone storage as a folder, and desktop Chrome refuses some sensitive folders. Before the picker opens, tell her to make a new folder just for her reports. |
+| 5 | Brave switches folder access off by default, so the app treats it as an unsupported browser. |
+
 ## Open questions
 - Is her Chromebook managed by a school, business or church account?
 - What does a very large household number mean in GoServe?
