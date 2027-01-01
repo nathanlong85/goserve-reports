@@ -1,0 +1,36 @@
+# Phase 0 checks
+
+The point of these checks is to find out, before building more, whether her Chromebook lets the
+app install, work offline and save to a Google Drive folder.
+
+## Set up GitHub (once)
+
+1. Open the repository's **Settings**, then **Pages**. Under **Source**, choose **GitHub Actions**.
+2. Open **Settings**, then **Environments**, then **github-pages**. Under **Deployment branches and
+   tags**, add a **tag** rule with the pattern `v*`.
+3. Open **Releases**, choose **Draft a new release**, create the tag `v0.1.0` and publish it.
+4. Open the **Actions** tab and wait for **Deploy** to finish. The page will be at
+   https://nathanlong85.github.io/goserve-reports/
+
+## On the Chromebook
+
+| Step | What should happen | Worked? |
+|---|---|---|
+| Open the page | Version shows v0.1.0, and "Ready to work offline: yes" appears | |
+| Press **Install this app**, or use the install icon in the address bar | It opens in its own window | |
+| Press **Choose folder** and pick a Google Drive folder | "Connected to" and the folder name | |
+| Press **Save a test file** | "The app read it back and it matches" | |
+| Look in Google Drive on another device | The file is there | |
+| Turn Wi-Fi off, close the app and open it again | It still opens | |
+| Save a test file while Wi-Fi is off | It saves, and reaches Drive later | |
+| Restart the Chromebook and open the app | The folder is remembered | |
+| Press **Reconnect folder** if it appears, then save | It saves | |
+| Choose a folder, then say no to the permission question | "No folder was chosen" | |
+
+Also try the same page on the Windows laptop and in Chrome on the Mac.
+
+## If something does not work
+
+Write down the exact words on the screen and what you did just before. Also note whether the
+Chromebook is managed by a school, business or church account, because that can block installing
+or saving.
