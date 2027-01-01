@@ -11,7 +11,8 @@ export default defineConfig({
     coverage: {
       include: ['src/**/*.{ts,tsx}'],
       // main.tsx only mounts the app; e2e/trial.spec.ts covers it.
-      exclude: ['src/main.tsx', 'src/**/*.test.{ts,tsx}'],
+      // src/adapters is browser-only; each file names the feature test that covers it.
+      exclude: ['src/main.tsx', 'src/adapters/**', 'src/**/*.test.{ts,tsx}'],
       thresholds: { lines: 100, branches: 100, functions: 100, statements: 100 },
     },
   },
