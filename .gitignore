@@ -10,3 +10,6 @@ coverage/
 test-results/
 playwright-report/
 .superpowers/
+
+# Large generated files are made on demand with npm run fixtures
+tests/fixtures/synthetic/*mb.csv
