@@ -93,3 +93,22 @@ check the result. Run them one at a time when they edit the same files.
 
 Raise a model or effort only when a cheaper attempt fell short, and say why.
 The main session checks subagent results itself before reporting them.
+
+## Skills
+
+CLAUDE.md, docs/PLAN.md and the verify skill win over any skill's own defaults.
+
+| When | Use |
+|---|---|
+| A new feature or change in behaviour, not yet designed | superpowers:brainstorming |
+| Planning a phase | superpowers:writing-plans (save to docs/plans/) |
+| Writing any code | superpowers:test-driven-development |
+| A bug or failing test | superpowers:systematic-debugging |
+| Building new screens | frontend-design for the visual direction |
+| Refining or critiquing existing screens | impeccable |
+| Before a pull request that changes the UI | web-design-guidelines, to review it |
+| Before saying work is done | verify, then superpowers:verification-before-completion |
+
+- Use feature-dev only to explore unfamiliar code or compare designs. Superpowers leads planning.
+- Subagents follow the model and effort table above, whichever skill starts them.
+- If a needed skill isn't available, say so. Don't carry on as if it had been used.
