@@ -36,14 +36,12 @@ npm run build
 - [ ] New behaviour had a test that failed first. Name the test and the failure seen.
 - [ ] Every user workflow touched has a feature test (table in `docs/PLAN.md`).
 - [ ] No test was skipped, weakened or deleted to get a pass.
-- [ ] TODO
 
 ## 3. Rules from CLAUDE.md
 
 - [ ] No real data in the diff, commit messages or screenshots.
 - [ ] No network request carries file contents.
 - [ ] Counting rules still hold, and each report says how it counts.
-- [ ] TODO
 
 ## 4. Try it as the user would
 
@@ -56,13 +54,12 @@ Run the app, do the changed workflow with a synthetic CSV, and take a screenshot
 
 ## 5. Checks only a person can do
 
-List any of these that apply and ask the owner to do them. Never mark them as passed yourself.
+List any of these that apply and ask the owner to do them. Never mark them as passed yourself. These do not need to run for every single feature or PR. Once they've passed once, that means the app was working and shouldn't be broken by adding minor features. These only need to be run for major features that might affect whether the app installs and works properly.
 
 - [ ] Chromebook: install, offline, save to a Drive folder
 - [ ] Windows laptop
 - [ ] Mac, in Chrome
 - [ ] Print and save as PDF
-- [ ] TODO
 
 ## 6. Report
 
