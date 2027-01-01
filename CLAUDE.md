@@ -59,6 +59,7 @@ Read `docs/PLAN.md` for scope, phases and design. If `verify.md` (repo root) or
     npm run test:e2e       feature tests
     npm run coverage       tests with the coverage gate
     npm run lint           lint and type check
+    npm run fixtures       write made-up CSV files (add -- --megabytes 8)
     npm run build          production build
 
 ## Code and writing
@@ -89,7 +90,7 @@ check the result. Run them one at a time when they edit the same files.
 | `test-runner` | haiku | running checks and summarising failures |
 | `implementer` | sonnet / medium | one TDD task with a clear spec |
 | `docs-writer` | sonnet / low | in-app help and hints |
-| `reviewer` | opus / high | once per phase, before the pull request |
+| `reviewer` | opus / high | before each pull request |
 
 Raise a model or effort only when a cheaper attempt fell short, and say why.
 The main session checks subagent results itself before reporting them.

@@ -1,11 +1,15 @@
-# Real GoServe exports must never be committed
-*.csv
-*.CSV
-*.xlsx
-!tests/fixtures/synthetic/*.csv
+# Real GoServe exports must never be committed. Generated test files are made on demand.
+*.[cC][sS][vV]*
+*.[tT][sS][vV]*
+*.[xX][lL][sS]*
+*.[oO][dD][sS]
+*.[nN][uU][mM][bB][eE][rR][sS]
+*.[zZ][iI][pP]
+*.[pP][dD][fF]
 
 node_modules/
 dist/
 coverage/
 test-results/
 playwright-report/
+.superpowers/
