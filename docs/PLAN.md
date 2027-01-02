@@ -15,6 +15,27 @@ clear reports she can adjust, save, print and send as PDFs.
 | PDF | Print layout plus the browser's **Save as PDF** |
 | Data | Stays on the device |
 
+## Her computers
+**The Windows laptop is the one to design for.** It should be her main machine for reports, though
+she prefers the Chromebook for now. It has not been tried yet.
+
+The Chromebook is old and does not set the limit on features:
+
+- Loading the CSV, reading reports and getting them out must work on it.
+- A newer feature it cannot run may be worked around or left out on that browser only, with a plain
+  explanation. A better experience on the laptop is welcome.
+
+It was tried in phase 0 with release v0.0.1. It is a personal device, not a managed one.
+
+- **Works:** installing, choosing a local folder, saving and reading back a file, carrying on
+  after a restart, and working with Wi-Fi off.
+- **Google Drive folders do not work.** The device no longer gets updates, and Drive shows as
+  read-only and empty. Reports are saved to a local folder.
+- **Its Chrome is frozen at 126.0.6478.222 (32-bit)**, from June 2024. Check that the basics above still run after upgrading a library or
+  adopting a newer browser feature.
+- **It gets no more security fixes,** and it will hold names and notes. Replacing it is the owner's
+  decision and does not block the app.
+
 ## Input
 29 columns: Order ID, HUB Name, POD Name, Status, Date Placed, HERO Name, HERO Email,
 HERO Phone, Recipient Name, Adults in Household, Children in Household, Notes About Recipient,
@@ -77,8 +98,8 @@ cannot prove real Chromebook, Google Drive or print dialog behaviour, so those a
 hand on the Chromebook, the Windows laptop and Chrome on the Mac.
 
 ## Speed
-A synthetic 8 MB file must load and show the first report within 10 seconds on her Chromebook,
-with a progress indicator. Parse in a background worker.
+A synthetic 8 MB file must load and show the first report within 10 seconds on her Windows laptop,
+with a progress indicator. The Chromebook may be slower but must finish. Parse in a background worker.
 
 ## Checking real numbers
 Before the first release, the owner compares key totals with a real export on his own machine.
@@ -110,12 +131,13 @@ Found while building or trying the app. Each says which phase it affects.
 
 | Phase | Note |
 |---|---|
+| 2 | Keep the basics working on Chrome 126. Anything newer needs a check that it exists before use. |
 | 2 | Before writing the parser, get the exact words GoServe uses in `Status` and the three faith outcome columns. The synthetic data guesses them. |
+| 6 | Her Drive folders cannot be used, so saved reports stay on the device unless she copies them elsewhere. Decide how she backs them up, for example by uploading at drive.google.com if that still works for her. |
 | 6 | Android refuses the top level of phone storage as a folder, and desktop Chrome refuses some sensitive folders. Before the picker opens, tell her to make a new folder just for her reports. |
 | 6 | Brave switches folder access off by default, so the app treats it as an unsupported browser. |
 
 ## Open questions
-- Is her Chromebook managed by a school, business or church account?
 - What does a very large household number mean in GoServe?
 - Which date should trends use, order date or delivery date?
 - What should the app be called?
