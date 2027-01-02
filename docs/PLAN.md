@@ -48,19 +48,35 @@ Dates are MM/DD/YYYY, some with a time. Files are several megabytes. Fields may 
 breaks. Expect typos in dates and free text. This export has orders only, not stock on hand.
 
 ## Reports
-1. **Board summary:** orders delivered, families (estimate), people (estimate, each family once),
-   items given (fulfilled, delivered orders), active Heroes
-2. **Ministry outcomes:** prayed, invited, decisions, with "not recorded"
-3. **Trends:** month, quarter, year, and comparison with the period before
-4. **What we gave:** items by category
-5. **Hero involvement:** active, frequency, new
-6. **Stories:** testimonies she can pick from
-7. **Needs follow-up:** picked up but not delivered, cancelled
-8. **Build your own:** choose fields and filters
+Start with **one general report** that she can tune. The board is a church elder board, so it gets
+the same report until she is told it needs something different. Add sections or new reports when
+someone asks for them.
 
-All reports: date range (default field Date Placed, changeable), filters by value, include or
-exclude fields, sort, "What this shows" and "How it is counted". Board-facing reports hide names,
-contact details and notes unless she adds them. Stories warn that text may name people.
+The general report has:
+
+- **Key numbers:** orders delivered, families (estimate), people (estimate, each family once),
+  items given (fulfilled, delivered orders), active Heroes
+- **Ministry outcomes:** prayed, invited, decisions, with "not recorded"
+- **Over time:** a graph by month, quarter or year, compared with the period before
+- **What we gave:** a graph of items by category
+- **Top Heroes:** ranked by orders delivered, with items given. She chooses how many to list.
+
+She can change the date range (default field Date Placed, changeable), show or hide sections and
+details, set how many Heroes to list and change the large-household limit.
+
+| Detail | Shown by default |
+|---|---|
+| Hero names | Yes |
+| Recipient names and notes | No, she can add them |
+| Phone numbers and emails | No, she can add them |
+
+When she adds recipient details, the screen says the report now names people who received help.
+
+**Later, when asked for:** stories (testimonies she can pick from, with a warning that text may
+name people), needs follow-up (picked up but not delivered, cancelled), more Hero detail
+(frequency, new) and build your own (choose fields, filters and sort).
+
+Every report has "What this shows" and "How it is counted".
 
 ## Saving
 - **Saved setup:** report type, fields, filters and a relative or fixed date range. No personal data.
@@ -79,7 +95,7 @@ contact details and notes unless she adds them. Stories warn that text may name 
 | 3 | Choose the wrong or a damaged file and recover |
 | 4 | Read the data check and understand each warning |
 | 5 | Change the date range and filters, then reset |
-| 6 | Add and remove fields |
+| 6 | Show and hide sections and details |
 | 7 | Pick a folder, save a setup, reopen it with a newer CSV |
 | 8 | Save a copy and reopen it with no CSV |
 | 9 | Folder permission refused, folder missing, unsupported browser |
@@ -102,8 +118,8 @@ A synthetic 8 MB file must load and show the first report within 10 seconds on h
 with a progress indicator. The Chromebook may be slower but must finish. Parse in a background worker.
 
 ## Checking real numbers
-Before the first release, the owner compares key totals with a real export on his own machine.
-The file and the figures stay out of the repo.
+Before she gives anyone a report, the owner compares key totals with a real export on their own
+machine. The file and the figures stay out of the repo.
 
 ## Phases
 Each ends with green tests, a review, a pull request and something you can try. Phase 1
@@ -115,12 +131,14 @@ has no code, so it needs no tests.
 | 1 | Design: brainstorm the look, feel and main path, mock up two or three directions with made-up data, and answer the open questions it depends on | She has seen the mockups and `docs/DESIGN.md` is agreed. No app code |
 | 2 | Load CSV, check columns, data check | Workflows 2 to 4 pass |
 | 3 | Counting rules | Every rule in CLAUDE.md has tests |
-| 4 | Board summary, Build your own, filters and fields | Workflows 5, 6 pass and the speed target is met |
-| 5 | Remaining reports | Each has explanation and tests |
-| 6 | Saving and reopening | Workflows 7 to 10 and 16 pass |
-| 7 | Print and PDF | Workflow 11 passes and a real PDF looks right |
+| 4 | General report: numbers, graphs, date range, show and hide, Hero names and top Heroes | Workflows 5, 6 pass and the speed target is met |
+| 5 | Print and PDF, then the real-number check | Workflow 11 passes, a real PDF looks right and key totals match a real export |
+| 6 | More reports and sections, as people ask | Each has an explanation and tests |
+| 7 | Saving and reopening | Workflows 7 to 10 and 16 pass |
 | 8 | Full help guide, welcome, accessibility pass | Workflows 1, 12, 15 pass |
-| 9 | Real-number check, update flow, her trial run | Workflows 13, 14 pass and she creates a report unaided |
+| 9 | Update flow, her trial run | Workflows 13, 14 pass and she creates a report unaided |
+
+Her first real report is wanted by the middle or end of January 2027, so phases 1 to 5 come first.
 
 Phase 0 comes first on purpose. If her Chromebook blocks installing or folder access, or Drive
 folders do not work, we change the design before building on it. The fallback is saving by
@@ -133,9 +151,9 @@ Found while building or trying the app. Each says which phase it affects.
 |---|---|
 | 2 | Keep the basics working on Chrome 126. Anything newer needs a check that it exists before use. |
 | 2 | Before writing the parser, get the exact words GoServe uses in `Status` and the three faith outcome columns. The synthetic data guesses them. |
-| 6 | Her Drive folders cannot be used, so saved reports stay on the device unless she copies them elsewhere. Decide how she backs them up, for example by uploading at drive.google.com if that still works for her. |
-| 6 | Android refuses the top level of phone storage as a folder, and desktop Chrome refuses some sensitive folders. Before the picker opens, tell her to make a new folder just for her reports. |
-| 6 | Brave switches folder access off by default, so the app treats it as an unsupported browser. |
+| 7 | Her Drive folders cannot be used, so saved reports stay on the device unless she copies them elsewhere. Decide how she backs them up, for example by uploading at drive.google.com if that still works for her. |
+| 7 | Android refuses the top level of phone storage as a folder, and desktop Chrome refuses some sensitive folders. Before the picker opens, tell her to make a new folder just for her reports. |
+| 7 | Brave switches folder access off by default, so the app treats it as an unsupported browser. |
 
 ## Open questions
 - What does a very large household number mean in GoServe?
