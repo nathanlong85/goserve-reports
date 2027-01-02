@@ -1,7 +1,8 @@
 # GoServe Reports: project guidelines
 
 An installable web app that turns a GoServe orders CSV into reports for a church pastor and board.
-The main user is not technical and works mostly on a Chromebook and a Windows laptop.
+The main user is not technical. Design for the Windows laptop. An old Chromebook must still handle
+the basics (see "Her computers" in `docs/PLAN.md`).
 
 Read `docs/PLAN.md` for scope, phases and design. If `verify.md` (repo root) or
 `.claude/skills/verify/SKILL.md` exists, follow it before calling any work done.
