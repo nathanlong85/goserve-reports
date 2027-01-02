@@ -15,6 +15,18 @@ clear reports she can adjust, save, print and send as PDFs.
 | PDF | Print layout plus the browser's **Save as PDF** |
 | Data | Stays on the device |
 
+## Her Chromebook
+Tried in phase 0 with release v0.0.1. It is a personal device, not a managed one.
+
+- **Works:** installing, choosing a local folder, saving and reading back a file, carrying on
+  after a restart, and working with Wi-Fi off.
+- **Google Drive folders do not work.** The device no longer gets updates, and Drive shows as
+  read-only and empty. Reports are saved to a local folder.
+- **Its Chrome is frozen.** The app has to keep working on that version. Check this before
+  upgrading any library or using a newer browser feature.
+- **It gets no more security fixes,** and it will hold names and notes. Replacing it is the owner's
+  decision and does not block the app.
+
 ## Input
 29 columns: Order ID, HUB Name, POD Name, Status, Date Placed, HERO Name, HERO Email,
 HERO Phone, Recipient Name, Adults in Household, Children in Household, Notes About Recipient,
@@ -110,12 +122,14 @@ Found while building or trying the app. Each says which phase it affects.
 
 | Phase | Note |
 |---|---|
+| 2 | Find her Chrome version on `chrome://version`, then set the build target to it and run the feature tests against it if possible. |
 | 2 | Before writing the parser, get the exact words GoServe uses in `Status` and the three faith outcome columns. The synthetic data guesses them. |
+| 6 | Her Drive folders cannot be used, so saved reports stay on the device unless she copies them elsewhere. Decide how she backs them up, for example by uploading at drive.google.com if that still works for her. |
 | 6 | Android refuses the top level of phone storage as a folder, and desktop Chrome refuses some sensitive folders. Before the picker opens, tell her to make a new folder just for her reports. |
 | 6 | Brave switches folder access off by default, so the app treats it as an unsupported browser. |
 
 ## Open questions
-- Is her Chromebook managed by a school, business or church account?
+- Which Chrome version is her Chromebook stuck on?
 - What does a very large household number mean in GoServe?
 - Which date should trends use, order date or delivery date?
 - What should the app be called?
